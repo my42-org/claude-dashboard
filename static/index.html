@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Claude Code Dashboard</h1>
+            <span class="version" id="cli-version">v--</span>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="overview">Overview</button>
+            <button class="tab" data-tab="config">Config</button>
+            <button class="tab" data-tab="mcp">MCP Servers</button>
+            <button class="tab" data-tab="projects">Projects</button>
+            <button class="tab" data-tab="tasks">Tasks</button>
+            <button class="tab" data-tab="stats">Stats</button>
+            <button class="tab" data-tab="github">GitHub</button>
+            <button class="tab" data-tab="skills">Skills</button>
+            <button class="tab" data-tab="cli">CLI</button>
+        </nav>
+
+        <main>
+            <!-- Overview -->
+            <section id="overview" class="tab-content active">
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div id="quick-switch" class="quick-switch"></div>
+                </div>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-title">CLI Version</div>
+                        <div class="card-value" id="overview-version">--</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Install Method</div>
+                        <div class="card-value small" id="overview-install">--</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">MCP Servers</div>
+                        <div class="card-value" id="overview-mcp">--</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Active Projects</div>
+                        <div class="card-value" id="overview-projects">--</div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Account</h3>
+                    <div class="info-row">
+                        <span class="info-label">Email:</span>
+                        <span class="info-value" id="overview-email">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Organization:</span>
+                        <span class="info-value" id="overview-org">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">First Start:</span>
+                        <span class="info-value" id="overview-first-start">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Total Startups:</span>
+                        <span class="info-value" id="overview-startups">--</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Config -->
+            <section id="config" class="tab-content">
+                <h2>Configuration</h2>
+                <div class="info-section">
+                    <h3>CLI Settings</h3>
+                    <div id="config-settings"></div>
+                </div>
+                <div class="info-section">
+                    <h3>Feature Flags (enabled)</h3>
+                    <div id="config-features"></div>
+                </div>
+            </section>
+
+            <!-- MCP Servers -->
+            <section id="mcp" class="tab-content">
+                <h2>MCP Servers</h2>
+                <h3>Global</h3>
+                <div id="mcp-global" class="list"></div>
+                <h3>Per-Project</h3>
+                <div id="mcp-projects" class="list"></div>
+            </section>
+
+            <!-- Projects -->
+            <section id="projects" class="tab-content">
+                <h2>Projects</h2>
+                <div id="projects-list" class="list"></div>
+
+                <div id="project-detail" class="detail-panel hidden">
+                    <div class="detail-header">
+                        <h3 id="project-detail-name"></h3>
+                        <button class="close-btn" onclick="closeProjectDetail()">&times;</button>
+                    </div>
+                    <div id="project-detail-content"></div>
+                </div>
+            </section>
+
+            <!-- Tasks -->
+            <section id="tasks" class="tab-content">
+                <h2>Task Tracker</h2>
+                <div class="cards" id="tasks-summary"></div>
+                <h3>Projects Progress</h3>
+                <div id="tasks-projects" class="list"></div>
+                <h3>Urgent & Overdue</h3>
+                <div id="tasks-urgent" class="list"></div>
+                <h3>Upcoming (3 days)</h3>
+                <div id="tasks-upcoming" class="list"></div>
+            </section>
+
+            <!-- Stats -->
+            <section id="stats" class="tab-content">
+                <h2>Usage Statistics</h2>
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-title">Total Sessions</div>
+                        <div class="card-value" id="stats-sessions">--</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Total Messages</div>
+                        <div class="card-value" id="stats-messages">--</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">First Session</div>
+                        <div class="card-value small" id="stats-first">--</div>
+                    </div>
+                </div>
+                <h3>Daily Activity (last 14 days)</h3>
+                <div id="stats-chart" class="chart"></div>
+                <h3>Activity by Hour</h3>
+                <div id="hour-chart" class="chart hour-chart"></div>
+            </section>
+
+            <!-- GitHub -->
+            <section id="github" class="tab-content">
+                <h2>GitHub Repositories</h2>
+                <div id="github-repos"></div>
+            </section>
+
+            <!-- CLI -->
+            <section id="cli" class="tab-content">
+                <h2>Claude Code CLI</h2>
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-title">Version</div>
+                        <div class="card-value" id="cli-version-main">--</div>
+                        <div id="cli-update-badge"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Install Method</div>
+                        <div class="card-value small" id="cli-install-method">--</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Auto Updates</div>
+                        <div class="card-value small" id="cli-auto-updates">--</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Startups</div>
+                        <div class="card-value" id="cli-startups">--</div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Paths</h3>
+                    <div class="info-row">
+                        <span class="info-label">Config:</span>
+                        <span class="info-value" id="cli-path-config">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Directory:</span>
+                        <span class="info-value" id="cli-path-dir">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Skills:</span>
+                        <span class="info-value" id="cli-path-skills">--</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Quick Commands</h3>
+                    <div class="cli-commands">
+                        <button class="quick-btn" onclick="copyCommand('claude update', this)">
+                            <span class="icon">⬆️</span>
+                            <span>claude update</span>
+                        </button>
+                        <button class="quick-btn" onclick="copyCommand('claude doctor', this)">
+                            <span class="icon">🩺</span>
+                            <span>claude doctor</span>
+                        </button>
+                        <button class="quick-btn" onclick="copyCommand('claude mcp list', this)">
+                            <span class="icon">🔌</span>
+                            <span>claude mcp list</span>
+                        </button>
+                        <button class="quick-btn" onclick="copyCommand('claude --help', this)">
+                            <span class="icon">❓</span>
+                            <span>claude --help</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section id="skills" class="tab-content">
+                <h2>Skills & Commands</h2>
+                <h3>Custom Skills</h3>
+                <div id="skills-custom" class="list"></div>
+                <h3>Built-in Commands</h3>
+                <div id="skills-builtin" class="list"></div>
+                <div id="skill-detail" class="detail-panel hidden">
+                    <div class="detail-header">
+                        <h3 id="skill-detail-name"></h3>
+                        <button class="close-btn" onclick="closeSkillDetail()">&times;</button>
+                    </div>
+                    <pre id="skill-detail-content"></pre>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>localhost:8042</span>
+            <span id="last-update">--</span>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
